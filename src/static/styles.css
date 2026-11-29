@@ -32,6 +32,34 @@
   --info-light: #d1ecf1;
 }
 
+body.dark-mode {
+  --background: #12151c;
+  --surface: #202630;
+  --text-primary: #f0f2f5;
+  --text-secondary: #c0c6d0;
+  --border: #495362;
+  --border-light: #343d4a;
+  --border-focus: #7d8a9e;
+}
+
+body.dark-mode section h3,
+body.dark-mode .sidebar-filters h3,
+body.dark-mode .activity-card h4,
+body.dark-mode .participants-list h5,
+body.dark-mode #login-modal .modal-content h3 {
+  color: #bdcaff;
+}
+
+body.dark-mode input:not([type="hidden"]) {
+  background-color: var(--background);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+body.dark-mode input::placeholder {
+  color: var(--text-secondary);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -621,6 +649,18 @@ footer {
   position: absolute;
   top: 10px;
   right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 767px) {
+  #user-controls {
+    position: static;
+    order: -1;
+    align-self: flex-end;
+    margin: 0 15px 8px;
+  }
 }
 
 #user-status {
